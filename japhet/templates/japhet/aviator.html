@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheremo Pesa Odibets | Aviator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f6f5;
+            color: #111827;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .topbar {
+            height: 76px;
+            background: #03271b;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .brand {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #20d66b;
+        }
+
+        .top-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            font-weight: 700;
+        }
+
+        .top-links a:hover {
+            color: #20d66b;
+        }
+
+        .balance {
+            background: #0d432e;
+            border: 1px solid #176c49;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        .balance span {
+            color: #20d66b;
+        }
+
+        .layout {
+            max-width: 1450px;
+            margin: 0 auto;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 230px minmax(0, 1fr);
+            gap: 22px;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .05);
+        }
+
+        .sidebar-title {
+            color: #7a8790;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 12px;
+            border-radius: 10px;
+            margin-bottom: 7px;
+            font-weight: 700;
+        }
+
+        .side-link:hover,
+        .side-link.active {
+            background: #e7faf0;
+            color: #079443;
+        }
+
+        .main {
+            min-width: 0;
+        }
+
+        .page-heading {
+            margin-bottom: 18px;
+        }
+
+        .page-heading h1 {
+            font-size: 30px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: #6b7280;
+        }
+
+        .game-card {
+            background: #061c15;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+        }
+
+        .game-screen {
+            min-height: 480px;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 75% 35%, rgba(32, 214, 107, .12), transparent 22%),
+                radial-gradient(circle at 30% 70%, rgba(32, 214, 107, .07), transparent 20%),
+                #061c15;
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            opacity: .7;
+            background-image:
+                radial-gradient(circle, rgba(255,255,255,.55) 1px, transparent 1.5px);
+            background-size: 70px 70px;
+        }
+
+        .round-status {
+            position: absolute;
+            top: 22px;
+            left: 22px;
+            padding: 9px 14px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.08);
+            color: #cbd5d1;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,.08);
+        }
+
+        .history {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            max-width: 55%;
+        }
+
+        .history-item {
+            padding: 7px 10px;
+            border-radius: 8px;
+            background: rgba(255,255,255,.08);
+            color: #aebdb6;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .history-item.hot {
+            color: #20d66b;
+        }
+
+        .multiplier-area {
+            position: absolute;
+            inset: 95px 20px 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .multiplier {
+            color: white;
+            font-size: clamp(65px, 10vw, 125px);
+            line-height: 1;
+            font-weight: 900;
+            letter-spacing: -5px;
+            text-shadow: 0 0 30px rgba(32,214,107,.18);
+        }
+
+        .multiplier.crashed {
+            color: #ff5555;
+            text-shadow: 0 0 25px rgba(255,70,70,.2);
+        }
+
+        .status-text {
+            color: #aabbb3;
+            margin-top: 16px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .flight-path {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 45%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .flight-line {
+            position: absolute;
+            width: 150%;
+            height: 170%;
+            left: -35%;
+            bottom: -125%;
+            border-top: 3px solid rgba(32,214,107,.8);
+            border-radius: 50%;
+            transform: rotate(-13deg);
+            box-shadow: 0 -10px 30px rgba(32,214,107,.08);
+        }
+
+        .plane {
+            position: absolute;
+            font-size: 42px;
+            left: 30%;
+            bottom: 22%;
+            transform: rotate(-15deg);
+            filter: drop-shadow(0 0 10px rgba(32,214,107,.35));
+            transition: all .15s linear;
+        }
+
+        .crash-marker {
+            display: none;
+            color: #ff6666;
+            font-size: 18px;
+            font-weight: 900;
+            margin-top: 12px;
+        }
+
+        .crash-marker.show {
+            display: block;
+        }
+
+        .controls {
+            background: white;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .control-box {
+            border: 1px solid #e2e8e5;
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .control-box h3 {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stake-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .stake-input {
+            flex: 1;
+            border: 1px solid #ccd6d1;
+            border-radius: 10px;
+            padding: 13px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .stake-input:focus {
+            border-color: #20d66b;
+        }
+
+        .quick-stakes {
+            display: flex;
+            gap: 7px;
+            margin-top: 9px;
+        }
+
+        .quick-stakes button {
+            border: 1px solid #d8e0dc;
+            background: #f7faf8;
+            border-radius: 8px;
+            padding: 7px 10px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .quick-stakes button:hover {
+            border-color: #20d66b;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .action-btn {
+            width: 100%;
+            border: 0;
+            border-radius: 11px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .bet-btn {
+            background: #20d66b;
+            color: #052516;
+        }
+
+        .bet-btn:hover {
+            background: #16c45d;
+        }
+
+        .cashout-btn {
+            background: #ffb020;
+            color: #261900;
+        }
+
+        .cashout-btn:hover {
+            background: #f0a000;
+        }
+
+        .cashout-btn:disabled,
+        .bet-btn:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.04);
+        }
+
+        .info-label {
+            color: #7b8790;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .info-value {
+            font-size: 21px;
+            font-weight: 900;
+        }
+
+        .notice {
+            margin-top: 18px;
+            background: #fffdf0;
+            border: 1px solid #f0e4a3;
+            color: #665a20;
+            border-radius: 12px;
+            padding: 13px 15px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 1000px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .topbar {
+                padding: 0 14px;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .top-links {
+                display: none;
+            }
+
+            .layout {
+                padding: 12px;
+            }
+
+            .game-screen {
+                min-height: 430px;
+            }
+
+            .controls {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .history {
+                max-width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="/" class="brand">
+        Cheremo <span>Pesa</span> <span>Odibets</span>
+    </a>
+
+    <nav class="top-links">
+        <a href="/">Sports</a>
+        <a href="/">Live</a>
+        <a href="/aviator/">Aviator</a>
+        <a href="/">Promotions</a>
+    </nav>
+
+    <div class="balance">
+        Balance:
+        <span>
+            KSh {{ request.user.profile.balance|default:"0.00" }}
+        </span>
+    </div>
+
+</header>
+
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-title">
+            Games
+        </div>
+
+        <a href="/" class="side-link">
+            ⚽
+            <span>Sports</span>
+        </a>
+
+        <a href="/aviator/" class="side-link active">
+            ✈️
+            <span>Aviator</span>
+        </a>
+
+        <a href="/" class="side-link">
+            🔥
+            <span>Popular Bets</span>
+        </a>
+
+        <a href="/" class="side-link">
+            ⭐
+            <span>Top Matches</span>
+        </a>
+
+        <a href="/" class="side-link">
+            🏆
+            <span>Jackpot</span>
+        </a>
+
+    </aside>
+
+
+    <main class="main">
+
+        <div class="page-heading">
+            <h1>✈️ Aviator</h1>
+            <p>Watch the multiplier rise and cash out before the round crashes.</p>
+        </div>
+
+
+        <section class="game-card">
+
+            <div class="game-screen">
+
+                <div class="stars"></div>
+
+                <div class="round-status" id="round-status">
+                    Waiting for next round
+                </div>
+
+                <div class="history" id="history">
+                    <div class="history-item hot">2.45x</div>
+                    <div class="history-item">1.18x</div>
+                    <div class="history-item hot">5.20x</div>
+                    <div class="history-item">1.04x</div>
+                    <div class="history-item hot">3.17x</div>
+                </div>
+
+                <div class="multiplier-area">
+
+                    <div class="multiplier" id="multiplier">
+                        1.00x
+                    </div>
+
+                    <div class="status-text" id="status-text">
+                        Demo round — place your stake to begin
+                    </div>
+
+                    <div class="crash-marker" id="crash-marker">
+                        Round crashed
+                    </div>
+
+                </div>
+
+                <div class="flight-path">
+                    <div class="flight-line"></div>
+
+                    <div class="plane" id="plane">
+                        ✈️
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="controls">
+
+                <div class="control-box">
+
+                    <h3>Stake amount</h3>
+
+                    <div class="stake-row">
+
+                        <input
+                            type="number"
+                            id="stake"
+                            class="stake-input"
+                            min="1"
+                            step="1"
+                            value="100"
+                            placeholder="Enter stake"
+                        >
+
+                    </div>
+
+                    <div class="quick-stakes">
+
+                        <button type="button" onclick="setStake(50)">
+                            KSh 50
+                        </button>
+
+                        <button type="button" onclick="setStake(100)">
+                            KSh 100
+                        </button>
+
+                        <button type="button" onclick="setStake(500)">
+                            KSh 500
+                        </button>
+
+                        <button type="button" onclick="setStake(1000)">
+                            KSh 1,000
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="control-box">
+
+                    <h3>Round controls</h3>
+
+                    <div class="action-row">
+
+                        <button
+                            type="button"
+                            class="action-btn bet-btn"
+                            id="bet-btn"
+                            onclick="placeDemoBet()"
+                        >
+                            BET
+                        </button>
+
+                        <button
+                            type="button"
+                            class="action-btn cashout-btn"
+                            id="cashout-btn"
+                            onclick="cashOutDemo()"
+                            disabled
+                        >
+                            CASH OUT
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="info-grid">
+
+            <div class="info-card">
+
+                <div class="info-label">
+                    Current Multiplier
+                </div>
+
+                <div class="info-value" id="current-info">
+                    1.00x
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-label">
+                    Your Stake
+                </div>
+
+                <div class="info-value" id="stake-info">
+                    KSh 0.00
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-label">
+                    Potential Return
+                </div>
+
+                <div class="info-value" id="return-info">
+                    KSh 0.00
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="notice">
+            <strong>Demo mode:</strong>
+            This page currently contains the front-end Aviator interface only.
+            The stake, wallet deduction, round generation and cash-out must be
+            connected to your Django backend before it can be used as a real
+            betting system.
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    let demoRunning = false;
+    let demoBetActive = false;
+    let demoTimer = null;
+    let multiplierValue = 1.00;
+    let crashPoint = 0;
+    let currentStake = 0;
+
+
+    const multiplierElement =
+        document.getElementById("multiplier");
+
+    const currentInfo =
+        document.getElementById("current-info");
+
+    const stakeInfo =
+        document.getElementById("stake-info");
+
+    const returnInfo =
+        document.getElementById("return-info");
+
+    const statusText =
+        document.getElementById("status-text");
+
+    const roundStatus =
+        document.getElementById("round-status");
+
+    const crashMarker =
+        document.getElementById("crash-marker");
+
+    const plane =
+        document.getElementById("plane");
+
+    const betButton =
+        document.getElementById("bet-btn");
+
+    const cashoutButton =
+        document.getElementById("cashout-btn");
+
+
+    function setStake(amount) {
+
+        document.getElementById("stake").value = amount;
+
+        updateReturn();
+
+    }
+
+
+    function updateReturn() {
+
+        const stake =
+            Number(
+                document.getElementById("stake").value
+            ) || 0;
+
+        const potential =
+            stake * multiplierValue;
+
+        stakeInfo.textContent =
+            "KSh " + stake.toFixed(2);
+
+        returnInfo.textContent =
+            "KSh " + potential.toFixed(2);
+
+    }
+
+
+    function updateMultiplier() {
+
+        const display =
+            multiplierValue.toFixed(2) + "x";
+
+        multiplierElement.textContent = display;
+        currentInfo.textContent = display;
+
+        if (demoBetActive) {
+            const potential =
+                currentStake * multiplierValue;
+
+            returnInfo.textContent =
+                "KSh " + potential.toFixed(2);
+        }
+
+        const progress =
+            Math.min(
+                65,
+                20 + ((multiplierValue - 1) * 18)
+            );
+
+        plane.style.left =
+            progress + "%";
+
+        plane.style.bottom =
+            Math.min(
+                48,
+                18 + ((multiplierValue - 1) * 8)
+            ) + "%";
+
+    }
+
+
+    function createCrashPoint() {
+
+        /*
+         * Temporary front-end demo only.
+         * Real round results must be generated and verified
+         * by the Django backend.
+         */
+        const random =
+            Math.random();
+
+        if (random < 0.55) {
+            return 1.10 + Math.random() * 1.20;
+        }
+
+        if (random < 0.85) {
+            return 2.30 + Math.random() * 2.50;
+        }
+
+        return 4.80 + Math.random() * 6.00;
+
+    }
+
+
+    function placeDemoBet() {
+
+        if (demoRunning) {
+            return;
+        }
+
+        const stake =
+            Number(
+                document.getElementById("stake").value
+            ) || 0;
+
+        if (stake <= 0) {
+
+            alert(
+                "Please enter a valid stake."
+            );
+
+            return;
+        }
+
+        currentStake = stake;
+        demoBetActive = true;
+        demoRunning = true;
+
+        multiplierValue = 1.00;
+        crashPoint = createCrashPoint();
+
+        crashMarker.classList.remove("show");
+        multiplierElement.classList.remove("crashed");
+
+        roundStatus.textContent =
+            "Round in progress";
+
+        statusText.textContent =
+            "Multiplier is rising... cash out before it crashes.";
+
+        betButton.disabled = true;
+        cashoutButton.disabled = false;
+
+        updateMultiplier();
+
+        demoTimer = setInterval(
+            runDemoRound,
+            120
+        );
+
+    }
+
+
+    function runDemoRound() {
+
+        multiplierValue += 0.015;
+
+        updateMultiplier();
+
+        if (
+            multiplierValue >=
+            crashPoint
+        ) {
+
+            finishDemoRound();
+
+        }
+
+    }
+
+
+    function cashOutDemo() {
+
+        if (
+            !demoRunning ||
+            !demoBetActive
+        ) {
+            return;
+        }
+
+        const winnings =
+            currentStake *
+            multiplierValue;
+
+        clearInterval(demoTimer);
+
+        demoRunning = false;
+        demoBetActive = false;
+
+        roundStatus.textContent =
+            "Cashed out";
+
+        statusText.textContent =
+            "Demo cash-out successful at " +
+            multiplierValue.toFixed(2) +
+            "x";
+
+        cashoutButton.disabled = true;
+        betButton.disabled = false;
+
+        addHistory(
+            multiplierValue,
+            true
+        );
+
+        alert(
+            "Demo Cash Out\n\n" +
+            "Multiplier: " +
+            multiplierValue.toFixed(2) +
+            "x\n" +
+            "Return: KSh " +
+            winnings.toFixed(2)
+        );
+
+    }
+
+
+    function finishDemoRound() {
+
+        clearInterval(demoTimer);
+
+        demoRunning = false;
+        demoBetActive = false;
+
+        multiplierValue =
+            crashPoint;
+
+        updateMultiplier();
+
+        multiplierElement.classList.add(
+            "crashed"
+        );
+
+        crashMarker.classList.add(
+            "show"
+        );
+
+        roundStatus.textContent =
+            "Round crashed";
+
+        statusText.textContent =
+            "Crashed at " +
+            crashPoint.toFixed(2) +
+            "x";
+
+        cashoutButton.disabled = true;
+        betButton.disabled = false;
+
+        addHistory(
+            crashPoint,
+            false
+        );
+
+    }
+
+
+    function addHistory(
+        value,
+        hot
+    ) {
+
+        const history =
+            document.getElementById(
+                "history"
+            );
+
+        const item =
+            document.createElement(
+                "div"
+            );
+
+        item.className =
+            "history-item" +
+            (hot ? " hot" : "");
+
+        item.textContent =
+            value.toFixed(2) + "x";
+
+        history.prepend(item);
+
+        while (
+            history.children.length > 8
+        ) {
+            history.removeChild(
+                history.lastElementChild
+            );
+        }
+
+    }
+
+
+    document
+        .getElementById("stake")
+        .addEventListener(
+            "input",
+            updateReturn
+        );
+
+
+    updateMultiplier();
+    updateReturn();
+
+</script>
+
+</body>
+</html>
